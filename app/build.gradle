@@ -1,0 +1,31 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'app.volumeosd'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "app.volumeosd"
+        minSdk 26
+        targetSdk 33          // 33 avoids Android 14's mandatory foreground-service-type rules
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// No dependencies on purpose — pure Android framework APIs, smallest possible APK.
+dependencies {
+}
